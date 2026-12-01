@@ -47,8 +47,10 @@ jobs:
       - name: Instalar herramientas de estilo
         run: pip install flake8 black isort
 
-      - name: Revisar formato con black
-        run: black --check .
+      - name: Formatear y revisar con black
+        run: |
+          git config --global core.autocrlf input
+          black --check .
 
       - name: Revisar orden de imports con isort
         run: isort --check-only --profile black .
@@ -282,4 +284,9 @@ jobs:
             done
 
             # 5. Rollback: volver a la release anterior
-            echo "Health
+            echo "Health check falló -> rollback a ${PREV:-ninguna}"
+            if [ -n "$PREV" ] && [ "$PREV" != "$REL" ]; then
+              ln -sfn "$PREV" "$APP_DIR/app"
+              sudo systemctl restart flaskapp
+            fi
+            exit 1

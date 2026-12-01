@@ -1,7 +1,6 @@
 from flask import jsonify, request
 
-from app.services.medicamento_service import (crear_medicamento,
-                                              obtener_medicamentos)
+from app.services.medicamento_service import crear_medicamento, obtener_medicamentos
 
 
 def crear_medicamento_controller():
