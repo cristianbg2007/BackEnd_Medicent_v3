@@ -33,8 +33,18 @@ def marcar_toma_controller(toma_id):
     except Exception as e:
         return jsonify({"Error interno al actualizar la toma.": str(e)}), 500
 
-
 def listar_tomas_paciente_controller(paciente_id):
     """Retorna la agenda de tomas de un paciente ordenadas cronológicamente."""
     tomas = obtener_tomas_por_paciente(paciente_id)
-    return jsonify([t.to_dict() for t in tomas]), 200
+
+    resultado = []
+    for t in tomas:
+        toma_dict = t.to_dict()
+        try:
+            nombre_med = t.tratamiento.medicamento.nombre
+            toma_dict["medicamento_nombre"] = nombre_med
+        except AttributeError:
+            toma_dict["medicamento_nombre"] = "Medicamento sin nombre"
+        resultado.append(toma_dict)
+
+    return jsonify(resultado), 200
