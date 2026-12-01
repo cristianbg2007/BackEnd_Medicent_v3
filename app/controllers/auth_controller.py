@@ -1,11 +1,10 @@
 from flask import jsonify, request
 
+from app.database.connection import db
 from app.middlewares.auth_middleware import rol_requerido
-from app.services.auth_service import (
-    asignar_paciente,
-    iniciar_sesion,
-    registrar_usuario,
-)
+from app.models.usuario import Usuario
+from app.services.auth_service import (asignar_paciente, iniciar_sesion,
+                                       registrar_usuario)
 
 
 def registrar_controller():
