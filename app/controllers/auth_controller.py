@@ -69,7 +69,31 @@ def asignar_paciente_controller():
     if paciente_id is None:
         return jsonify({"error": "El campo paciente_id es obligatorio"}), 400
 
-    resultado = asignar_paciente(cuidador_id, paciente_id)
+    try:
+        cuidador_id_num = int(cuidador_id)
+        paciente_id_num = int(paciente_id)
+    except (ValueError, TypeError):
+        return jsonify({"error": "Los campos cuidador_id y paciente_id deben ser numéricos"}), 400
+
+    if cuidador_id_num == paciente_id_num:
+        return (
+            jsonify({"error": "Un cuidador no puede asignarse a sí mismo como paciente"}),
+            400,
+        )
+
+    paciente = db.session.get(Usuario, paciente_id_num)
+    rol_usuario = (getattr(paciente, "rol", "") or "").strip().lower()
+    if not paciente or rol_usuario != "paciente":
+        return (
+            jsonify(
+                {
+                    "error": "El paciente_id indicado no corresponde a un usuario con rol paciente"
+                }
+            ),
+            400,
+        )
+
+    resultado = asignar_paciente(cuidador_id_num, paciente_id_num)
 
     if resultado is None:
         return jsonify({"error": "Esta asignación ya existe"}), 400
