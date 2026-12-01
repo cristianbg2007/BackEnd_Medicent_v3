@@ -150,57 +150,57 @@ jobs:
   #      agrégalas en el paso "Instalar dependencias".
   # ---------------------------------------------------------------
   # e2e-tests:
-    # name: E2E Tests
-    # needs: integration-tests
-    # runs-on: ubuntu-latest
-    # services:
-      # mysql:
-        # image: mysql:8.0
-        # env:
-          # MYSQL_ROOT_PASSWORD: root
-          # MYSQL_DATABASE: app_test
-          # MYSQL_USER: app
-          # MYSQL_PASSWORD: app
-        # ports: ["3306:3306"]
-        # options: >-
-          # --health-cmd="mysqladmin ping -h localhost"
-          # --health-interval=10s --health-timeout=5s --health-retries=5
-    # env:
-      # DATABASE_URL: mysql+pymysql://app:app@127.0.0.1:3306/app_test
-      # SECRET_KEY: test
-      # BASE_URL: http://127.0.0.1:8000
-    # steps:
-      # - name: Clonar el repositorio
-        # uses: actions/checkout@v4
-#
-      # - name: Instalar Python
-        # uses: actions/setup-python@v5
-        # with:
-          # python-version: ${{ env.PYTHON_VERSION }}
-          # cache: pip
-#
-      # - name: Instalar dependencias
-        # run: pip install -r requirements.txt pytest pytest-cov requests gunicorn
-#
-      # - name: Levantar la app con Gunicorn
-        # run: |
-          # gunicorn wsgi:app --bind 127.0.0.1:8000 --daemon
-          # for i in 1 2 3 4 5 6; do
-            # sleep 5
-            # curl -fsS "$BASE_URL/health" && exit 0
-          # done
-          # echo "La app no respondió en /health"
-          # exit 1
-#
-      # - name: Ejecutar pruebas E2E
-        # run: pytest tests/e2e --junitxml=e2e-results.xml
-#
-      # - name: Guardar reportes de pruebas
-        # if: always()
-        # uses: actions/upload-artifact@v4
-        # with:
-          # name: e2e-test-results
-          # path: e2e-results.xml
+  #   name: E2E Tests
+  #   needs: integration-tests
+  #   runs-on: ubuntu-latest
+  #   services:
+  #     mysql:
+  #       image: mysql:8.0
+  #       env:
+  #         MYSQL_ROOT_PASSWORD: root
+  #         MYSQL_DATABASE: app_test
+  #         MYSQL_USER: app
+  #         MYSQL_PASSWORD: app
+  #       ports: ["3306:3306"]
+  #       options: >-
+  #         --health-cmd="mysqladmin ping -h localhost"
+  #         --health-interval=10s --health-timeout=5s --health-retries=5
+  #   env:
+  #     DATABASE_URL: mysql+pymysql://app:app@127.0.0.1:3306/app_test
+  #     SECRET_KEY: test
+  #     BASE_URL: http://127.0.0.1:8000
+  #   steps:
+  #     - name: Clonar el repositorio
+  #       uses: actions/checkout@v4
+  #
+  #     - name: Instalar Python
+  #       uses: actions/setup-python@v5
+  #       with:
+  #         python-version: ${{ env.PYTHON_VERSION }}
+  #         cache: pip
+  #
+  #     - name: Instalar dependencias
+  #       run: pip install -r requirements.txt pytest pytest-cov requests gunicorn
+  #
+  #     - name: Levantar la app con Gunicorn
+  #       run: |
+  #         gunicorn wsgi:app --bind 127.0.0.1:8000 --daemon
+  #         for i in 1 2 3 4 5 6; do
+  #           sleep 5
+  #           curl -fsS "$BASE_URL/health" && exit 0
+  #         done
+  #         echo "La app no respondió en /health"
+  #         exit 1
+  #
+  #     - name: Ejecutar pruebas E2E
+  #       run: pytest tests/e2e --junitxml=e2e-results.xml
+  #
+  #     - name: Guardar reportes de pruebas
+  #       if: always()
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: e2e-test-results
+  #         path: e2e-results.xml
 
   # ---------------------------------------------------------------
   # Job 4: desplegar en el servidor (staging o production).
@@ -282,9 +282,4 @@ jobs:
             done
 
             # 5. Rollback: volver a la release anterior
-            echo "Health check falló -> rollback a ${PREV:-ninguna}"
-            if [ -n "$PREV" ] && [ "$PREV" != "$REL" ]; then
-              ln -sfn "$PREV" "$APP_DIR/app"
-              sudo systemctl restart flaskapp
-            fi
-            exit 1
+            echo "Health
