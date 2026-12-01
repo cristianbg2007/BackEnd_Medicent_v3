@@ -28,8 +28,6 @@ env:
 jobs:
   # ---------------------------------------------------------------
   # Job 1: revisar el estilo del código.
-  # Cada job corre en una máquina nueva: por eso todos empiezan
-  # clonando el repositorio e instalando lo que necesitan.
   # ---------------------------------------------------------------
   lint:
     name: Linter
@@ -47,7 +45,7 @@ jobs:
       - name: Instalar herramientas de estilo
         run: pip install flake8 black isort
 
-      - name: Formatear y revisar con black
+      - name: Normalizar saltos de línea y revisar formato con black
         run: |
           git config --global core.autocrlf input
           black --check .
@@ -139,79 +137,13 @@ jobs:
           path: integration-results.xml
 
   # ---------------------------------------------------------------
-  # Job E2E (DESACTIVADO): pruebas de punta a punta.
-  # Levanta la app con Gunicorn en la máquina de GitHub, con un MySQL
-  # temporal, y ejecuta tests/e2e contra http://127.0.0.1:8000
-  # (la URL llega a las pruebas en la variable BASE_URL).
-  #
-  # Para activarlo cuando tengas pruebas en tests/e2e:
-  #   1. Quita el "# " del inicio de cada línea de este job.
-  #   2. En el job deploy, cambia "needs: integration-tests"
-  #      por "needs: e2e-tests" (está indicado allí).
-  #   3. Si tus pruebas usan otras librerías (por ejemplo playwright),
-  #      agrégalas en el paso "Instalar dependencias".
-  # ---------------------------------------------------------------
-  # e2e-tests:
-  #   name: E2E Tests
-  #   needs: integration-tests
-  #   runs-on: ubuntu-latest
-  #   services:
-  #     mysql:
-  #       image: mysql:8.0
-  #       env:
-  #         MYSQL_ROOT_PASSWORD: root
-  #         MYSQL_DATABASE: app_test
-  #         MYSQL_USER: app
-  #         MYSQL_PASSWORD: app
-  #       ports: ["3306:3306"]
-  #       options: >-
-  #         --health-cmd="mysqladmin ping -h localhost"
-  #         --health-interval=10s --health-timeout=5s --health-retries=5
-  #   env:
-  #     DATABASE_URL: mysql+pymysql://app:app@127.0.0.1:3306/app_test
-  #     SECRET_KEY: test
-  #     BASE_URL: http://127.0.0.1:8000
-  #   steps:
-  #     - name: Clonar el repositorio
-  #       uses: actions/checkout@v4
-  #
-  #     - name: Instalar Python
-  #       uses: actions/setup-python@v5
-  #       with:
-  #         python-version: ${{ env.PYTHON_VERSION }}
-  #         cache: pip
-  #
-  #     - name: Instalar dependencias
-  #       run: pip install -r requirements.txt pytest pytest-cov requests gunicorn
-  #
-  #     - name: Levantar la app con Gunicorn
-  #       run: |
-  #         gunicorn wsgi:app --bind 127.0.0.1:8000 --daemon
-  #         for i in 1 2 3 4 5 6; do
-  #           sleep 5
-  #           curl -fsS "$BASE_URL/health" && exit 0
-  #         done
-  #         echo "La app no respondió en /health"
-  #         exit 1
-  #
-  #     - name: Ejecutar pruebas E2E
-  #       run: pytest tests/e2e --junitxml=e2e-results.xml
-  #
-  #     - name: Guardar reportes de pruebas
-  #       if: always()
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: e2e-test-results
-  #         path: e2e-results.xml
-
-  # ---------------------------------------------------------------
   # Job 4: desplegar en el servidor (staging o production).
-  # No corre en pull requests.
+  # Si activas "Required reviewers" en el environment en GitHub,
+  # el workflow pausará aquí y te pedirá aprobar antes de desplegar.
   # ---------------------------------------------------------------
   deploy:
     name: Deploy
     needs: integration-tests
-    # needs: e2e-tests        # <- usa esta línea en lugar de la anterior al activar E2E
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
@@ -264,7 +196,7 @@ jobs:
             if [ -L "$APP_DIR/app" ]; then
               PREV=$(readlink -f "$APP_DIR/app")
             else
-              sudo rm -rf "$APP_DIR/app"   # primera vez: era una carpeta vacía
+              sudo rm -rf "$APP_DIR/app"
             fi
 
             # 3. Activar la release nueva y reiniciar Gunicorn
