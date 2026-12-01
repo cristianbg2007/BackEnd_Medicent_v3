@@ -1,7 +1,9 @@
 from flask import Blueprint
 
-from app.controllers.toma_controller import (listar_tomas_paciente_controller,
-                                             marcar_toma_controller)
+from app.controllers.toma_controller import (
+    listar_tomas_paciente_controller,
+    marcar_toma_controller,
+)
 
 toma_bp = Blueprint("toma_bp", __name__, url_prefix="/api/tomas")
 
