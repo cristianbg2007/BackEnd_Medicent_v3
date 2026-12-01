@@ -1,11 +1,8 @@
 from flask import jsonify, request
 
 from app.middlewares.auth_middleware import rol_requerido
-from app.services.auth_service import (
-    asignar_paciente,
-    iniciar_sesion,
-    registrar_usuario,
-)
+from app.services.auth_service import (asignar_paciente, iniciar_sesion,
+                                       registrar_usuario)
 
 
 def registrar_controller():
@@ -73,11 +70,18 @@ def asignar_paciente_controller():
         cuidador_id_num = int(cuidador_id)
         paciente_id_num = int(paciente_id)
     except (ValueError, TypeError):
-        return jsonify({"error": "Los campos cuidador_id y paciente_id deben ser numéricos"}), 400
+        return (
+            jsonify(
+                {"error": "Los campos cuidador_id y paciente_id deben ser numéricos"}
+            ),
+            400,
+        )
 
     if cuidador_id_num == paciente_id_num:
         return (
-            jsonify({"error": "Un cuidador no puede asignarse a sí mismo como paciente"}),
+            jsonify(
+                {"error": "Un cuidador no puede asignarse a sí mismo como paciente"}
+            ),
             400,
         )
 
