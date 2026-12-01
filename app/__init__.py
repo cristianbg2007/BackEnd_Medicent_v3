@@ -32,13 +32,8 @@ def create_app(config_class=Config):
     from app.routes.toma_routes import toma_bp
     from app.routes.tratamiento_routes import tratamiento_bp
 
-    from .models import (  # noqa: F401
-        medicamento,
-        paciente_cuidador,
-        registro_toma,
-        tratamiento,
-        usuario,
-    )
+    from .models import (medicamento, paciente_cuidador,  # noqa: F401
+                         registro_toma, tratamiento, usuario)
 
     app.register_blueprint(medicamento_bp)
     app.register_blueprint(tratamiento_bp)
