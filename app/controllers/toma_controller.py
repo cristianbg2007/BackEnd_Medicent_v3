@@ -44,7 +44,8 @@ def listar_tomas_paciente_controller(paciente_id):
         try:
             nombre_med = t.tratamiento.medicamento.nombre
             toma_dict["medicamento_nombre"] = nombre_med
-        except AttributeError:
+        except Exception as e:
+            print(f"Error al obtener medicamento para la toma {t.id}: {e}")
             toma_dict["medicamento_nombre"] = "Medicamento sin nombre"
         resultado.append(toma_dict)
 
