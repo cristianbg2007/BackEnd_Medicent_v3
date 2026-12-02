@@ -3,10 +3,7 @@ from datetime import date, time
 from flask import jsonify, request
 
 from app.services.tratamiento_service import (
-    crear_tratamiento,
-    eliminar_tratamiento,
-    obtener_tratamientos_por_paciente,
-)
+    crear_tratamiento, eliminar_tratamiento, obtener_tratamientos_por_paciente)
 
 
 def crear_tratamiento_controller():

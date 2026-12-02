@@ -33,9 +33,11 @@ def iniciar_sesion(correo, contrasena):
 
     # Buscamos si el usuario es cuidador y tiene un paciente asignado
     paciente_asignado_id = None
-    if usuario_existe.rol == 'cuidador':
+    if usuario_existe.rol == "cuidador":
         # Buscamos en la tabla intermedia
-        asignacion = PacienteCuidador.query.filter_by(cuidador_id=usuario_existe.id).first()
+        asignacion = PacienteCuidador.query.filter_by(
+            cuidador_id=usuario_existe.id
+        ).first()
         if asignacion:
             paciente_asignado_id = asignacion.paciente_id
 
@@ -44,7 +46,7 @@ def iniciar_sesion(correo, contrasena):
         "id": usuario_existe.id,
         "nombre": usuario_existe.nombre,
         "rol": usuario_existe.rol,
-        "pacienteAsignadoId": paciente_asignado_id
+        "pacienteAsignadoId": paciente_asignado_id,
     }
 
     token = create_access_token(
