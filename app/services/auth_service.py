@@ -31,11 +31,28 @@ def iniciar_sesion(correo, contrasena):
     if verificar_contrasena is False:
         return None
 
+    # Buscamos si el usuario es cuidador y tiene un paciente asignado
+    paciente_asignado_id = None
+    if usuario_existe.rol == 'cuidador':
+        # Buscamos en la tabla intermedia
+        asignacion = PacienteCuidador.query.filter_by(cuidador_id=usuario_existe.id).first()
+        if asignacion:
+            paciente_asignado_id = asignacion.paciente_id
+
+    # Preparamos los datos que van a viajar al frontend
+    datos_usuario = {
+        "id": usuario_existe.id,
+        "nombre": usuario_existe.nombre,
+        "rol": usuario_existe.rol,
+        "pacienteAsignadoId": paciente_asignado_id
+    }
+
     token = create_access_token(
         identity=str(usuario_existe.id), additional_claims={"rol": usuario_existe.rol}
     )
     return {
         "token": token,
+        "usuario": datos_usuario,
         "id": usuario_existe.id,
         "nombre": usuario_existe.nombre,
         "rol": usuario_existe.rol,
