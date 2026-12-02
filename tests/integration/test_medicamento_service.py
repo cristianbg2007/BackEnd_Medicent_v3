@@ -1,6 +1,8 @@
-from app.services.medicamento_service import (crear_medicamento,
-                                              obtener_medicamento_por_id,
-                                              obtener_medicamentos)
+from app.services.medicamento_service import (
+    crear_medicamento,
+    obtener_medicamento_por_id,
+    obtener_medicamentos,
+)
 from base_test import BaseTestCase
 
 
