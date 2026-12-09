@@ -2,11 +2,19 @@ from datetime import date, time
 
 from flask import jsonify, request
 
+from app.middlewares.auth_middleware import rol_requerido
 from app.services.tratamiento_service import (
-    crear_tratamiento,
-    eliminar_tratamiento,
-    obtener_tratamientos_por_paciente,
-)
+    crear_tratamiento, eliminar_tratamiento, listar_tratamientos_service,
+    obtener_tratamientos_por_paciente)
+
+
+@rol_requerido("admin")
+def listar_tratamientos_controller():
+    try:
+        tratamientos = listar_tratamientos_service()
+        return jsonify([t.to_dict() for t in tratamientos]), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 def crear_tratamiento_controller():
