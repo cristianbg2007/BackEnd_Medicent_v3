@@ -4,8 +4,11 @@ from flask import jsonify, request
 
 from app.middlewares.auth_middleware import rol_requerido
 from app.services.tratamiento_service import (
-    crear_tratamiento, eliminar_tratamiento, listar_tratamientos_service,
-    obtener_tratamientos_por_paciente)
+    crear_tratamiento,
+    eliminar_tratamiento,
+    listar_tratamientos_service,
+    obtener_tratamientos_por_paciente,
+)
 
 
 @rol_requerido("admin")

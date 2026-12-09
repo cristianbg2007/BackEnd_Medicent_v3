@@ -1,11 +1,13 @@
 from flask import Blueprint
 
-from app.controllers.auth_controller import (asignar_paciente_controller,
-                                             cambiar_rol_controller,
-                                             eliminar_usuario_controller,
-                                             iniciar_sesion_controller,
-                                             listar_usuarios_controller,
-                                             registrar_controller)
+from app.controllers.auth_controller import (
+    asignar_paciente_controller,
+    cambiar_rol_controller,
+    eliminar_usuario_controller,
+    iniciar_sesion_controller,
+    listar_usuarios_controller,
+    registrar_controller,
+)
 
 auth_bp = Blueprint("auth_bp", __name__, url_prefix="/api/auth")
 
