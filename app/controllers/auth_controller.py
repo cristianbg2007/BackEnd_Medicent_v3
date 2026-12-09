@@ -3,11 +3,8 @@ from flask import jsonify, request
 from app.database.connection import db
 from app.middlewares.auth_middleware import rol_requerido
 from app.models.usuario import Usuario
-from app.services.auth_service import (
-    asignar_paciente,
-    iniciar_sesion,
-    registrar_usuario,
-)
+from app.services.auth_service import (asignar_paciente, iniciar_sesion,
+                                       registrar_usuario)
 
 
 def registrar_controller():
@@ -117,10 +114,12 @@ def asignar_paciente_controller():
         201,
     )
 
+
 @rol_requerido("admin")
 def listar_usuarios_controller():
     usuarios = Usuario.query.all()
     return jsonify([u.to_dict() for u in usuarios]), 200
+
 
 @rol_requerido("admin")
 def cambiar_rol_controller(usuario_id):
@@ -129,17 +128,18 @@ def cambiar_rol_controller(usuario_id):
     usuario = db.session.get(Usuario, usuario_id)
     if not usuario:
         return jsonify({"error": "Usuario no encontrado"}), 404
-    
+
     usuario.rol = nuevo_rol
     db.session.commit()
     return jsonify({"mensaje": "Rol actualizado", "usuario": usuario.to_dict()}), 200
+
 
 @rol_requerido("admin")
 def eliminar_usuario_controller(usuario_id):
     usuario = db.session.get(Usuario, usuario_id)
     if not usuario:
         return jsonify({"error": "Usuario no encontrado"}), 404
-    
+
     db.session.delete(usuario)
     db.session.commit()
     return jsonify({"mensaje": "Usuario eliminado"}), 200

@@ -79,6 +79,7 @@ def eliminar_tratamiento(tratamiento_id):
     db.session.commit()
     return True
 
+
 def listar_tratamientos_service():
     """Retorna todos los tratamientos de la base de datos para el admin."""
     return Tratamiento.query.all()

@@ -4,11 +4,8 @@ from app.database.connection import db
 from app.models.medicamento import Medicamento
 from app.models.usuario import Usuario
 from app.services.tratamiento_service import (
-    crear_tratamiento,
-    eliminar_tratamiento,
-    obtener_tratamiento_por_id,
-    obtener_tratamientos_por_paciente,
-)
+    crear_tratamiento, eliminar_tratamiento, obtener_tratamiento_por_id,
+    obtener_tratamientos_por_paciente)
 from base_test import BaseTestCase
 
 
